@@ -31,6 +31,7 @@ export default function ScrollEffects() {
     }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
 
     nodes.forEach((node, index) => {
+      node.setAttribute("data-reveal", "");
       node.style.setProperty("--reveal-delay", Math.min(index % 5, 4) * 65 + "ms");
       observer.observe(node);
     });
