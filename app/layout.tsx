@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import ScrollEffects from "./components/ScrollEffects";
@@ -10,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="fr"><body><MotionRuntime /><ScrollEffects />{children}</body></html>;
+  return <html lang="fr"><body><MotionRuntime /><Suspense fallback={null}><ScrollEffects /></Suspense>{children}</body></html>;
 }
