@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
-declare global { interface Window { google?: any } }
+type GoogleLocation = { lat(): number; lng(): number };
+type GoogleAddressComponent = { types: string[]; long_name: string };
+type GoogleGeocodeResult = { formatted_address: string; geometry: { location: GoogleLocation }; address_components?: GoogleAddressComponent[] };
+type GoogleGeocoder = { geocode(request: { address: string; componentRestrictions: { country: string } }, callback: (results: GoogleGeocodeResult[] | null, status: string) => void): void };
+type GoogleMap = { panTo(location: GoogleLocation | { lat: number; lng: number }): void; setZoom(zoom: number): void; setMapTypeId(type: string): void };
+type GoogleMarker = { setMap(map: GoogleMap | null): void; addListener(event: string, callback: () => void): void };
+type GoogleInfoWindow = { open(options: { map: GoogleMap | null; anchor: GoogleMarker }): void };
+type GoogleMapsApi = { maps: { Map: new (element: HTMLElement, options: Record<string, unknown>) => GoogleMap; Geocoder: new () => GoogleGeocoder; Marker: new (options: Record<string, unknown>) => GoogleMarker; InfoWindow: new (options: { content: string }) => GoogleInfoWindow; SymbolPath: { CIRCLE: string } } };
+declare global { interface Window { google?: GoogleMapsApi } }
 type Party = { id:string; title:string; address:string; district:string; genre:string; date:string; lat:number; lng:number };
 
 const KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
@@ -13,12 +21,12 @@ const SEED: Party[] = [
 ];
 
 export default function LiveMap(){
- const mapEl=useRef<HTMLDivElement>(null), map=useRef<any>(null), geocoder=useRef<any>(null), markers=useRef<any[]>([]);
+ const mapEl=useRef<HTMLDivElement>(null), map=useRef<GoogleMap | null>(null), geocoder=useRef<GoogleGeocoder | null>(null), markers=useRef<GoogleMarker[]>([]);
  const [ready,setReady]=useState(false),[error,setError]=useState(""),[satellite,setSatellite]=useState(true);
  const [search,setSearch]=useState(""),[title,setTitle]=useState(""),[address,setAddress]=useState(""),[genre,setGenre]=useState("Dancehall"),[date,setDate]=useState("");
  const [district,setDistrict]=useState(""),[parties,setParties]=useState<Party[]>(SEED),[notice,setNotice]=useState("");
 
- useEffect(()=>{try{const saved=localStorage.getItem("vybz-map-parties");if(saved)setParties([...SEED,...JSON.parse(saved)])}catch{}},[]);
+ useEffect(()=>{try{const saved=localStorage.getItem("vybz-map-parties");if(saved)setParties([...SEED,...JSON.parse(saved)])}catch{}},[]); // eslint-disable-line react-hooks/set-state-in-effect
  useEffect(()=>{
   if(!KEY){setError("La carte satellite Google attend la clé API du projet.");return}
   let cancelled=false;
@@ -45,29 +53,29 @@ export default function LiveMap(){
  },[ready,parties]);
  const locate=(value:string,forParty=false)=>{
   if(!geocoder.current||!value.trim())return;
-  geocoder.current.geocode({address:value,componentRestrictions:{country:"FR"}},(results:any,status:string)=>{
+  geocoder.current.geocode({address:value,componentRestrictions:{country:"FR"}},(results:GoogleGeocodeResult[] | null,status:string)=>{
    if(status!=="OK"||!results?.[0]){setNotice("Lieu introuvable. Essaie une adresse plus précise.");return}
    const result=results[0],loc=result.geometry.location,components=result.address_components??[];
-   const postal=components.find((c:any)=>c.types.includes("postal_code"))?.long_name??"";
-   const sub=components.find((c:any)=>c.types.includes("sublocality_level_1")||c.types.includes("locality"))?.long_name??"";
+   const postal=components.find((component:GoogleAddressComponent)=>component.types.includes("postal_code"))?.long_name??"";
+   const sub=components.find((component:GoogleAddressComponent)=>component.types.includes("sublocality_level_1")||component.types.includes("locality"))?.long_name??"";
    const arr=postal.match(/^750(\d\d)$/);
    const area=arr?arr[1]+"e arrondissement":sub||"Île-de-France";
    if(forParty){setAddress(result.formatted_address);setDistrict(area);setNotice("Lieu reconnu : "+area+". Les coordonnées sont prêtes.");}
-   else{map.current.panTo(loc);map.current.setZoom(16);setNotice("Carte centrée sur "+result.formatted_address)}
+   else{map.current?.panTo(loc);map.current?.setZoom(16);setNotice("Carte centrée sur "+result.formatted_address)}
   });
  };
  const createParty=(e:React.FormEvent)=>{
   e.preventDefault();if(!title.trim()||!address.trim()||!geocoder.current)return;
-  geocoder.current.geocode({address,componentRestrictions:{country:"FR"}},(results:any,status:string)=>{
+  geocoder.current.geocode({address,componentRestrictions:{country:"FR"}},(results:GoogleGeocodeResult[] | null,status:string)=>{
    if(status!=="OK"||!results?.[0]){setNotice("Adresse non reconnue. Corrige le lieu avant de publier.");return}
    const result=results[0],loc=result.geometry.location,components=result.address_components??[];
-   const postal=components.find((c:any)=>c.types.includes("postal_code"))?.long_name??"";
-   const sub=components.find((c:any)=>c.types.includes("sublocality_level_1")||c.types.includes("locality"))?.long_name??"";
+   const postal=components.find((component:GoogleAddressComponent)=>component.types.includes("postal_code"))?.long_name??"";
+   const sub=components.find((component:GoogleAddressComponent)=>component.types.includes("sublocality_level_1")||component.types.includes("locality"))?.long_name??"";
    const arr=postal.match(/^750(\d\d)$/),area=arr?arr[1]+"e arrondissement":sub||"Île-de-France";
    const p:Party={id:Date.now().toString(),title:title.trim(),address:result.formatted_address,district:area,genre,date,lat:loc.lat(),lng:loc.lng()};
    const next=[...parties,p];setParties(next);
    try{localStorage.setItem("vybz-map-parties",JSON.stringify(next.filter(x=>!x.id.startsWith("seed-"))))}catch{}
-   map.current.panTo(loc);map.current.setZoom(16);setDistrict(area);setNotice("Soirée ajoutée sur la carte dans "+area+".");setTitle("");setAddress("");setDate("");
+   map.current?.panTo(loc);map.current?.setZoom(16);setDistrict(area);setNotice("Soirée ajoutée sur la carte dans "+area+".");setTitle("");setAddress("");setDate("");
   });
  };
  return <div className="live-map-shell">
