@@ -356,3 +356,15 @@ input,select{accent-color:var(--orange)}
 .vybz-orbital-caption i{width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange)}
 @media(max-width:760px){.vybz-orbital-section{grid-template-columns:1fr;min-height:650px}.vybz-orbital-copy{padding:42px 28px 0}.vybz-orbital-canvas{height:390px;margin-top:-30px}.vybz-orbital-caption{left:28px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){.vybz-orbital-canvas{visibility:hidden}}
+
+
+/* Free source-pattern components: Magic UI marquee + React Bits spotlight */
+.vybz-magic-marquee{overflow:hidden;width:100%;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);padding:13px 0;background:#0c0a09}
+.vybz-magic-marquee-track{display:flex;width:max-content;white-space:nowrap;will-change:transform}
+.vybz-magic-marquee-track span{display:flex;align-items:center;gap:25px;padding-right:25px;font:11px var(--mono);letter-spacing:2px;color:#e8ddd3}
+.vybz-magic-marquee-track i{font-style:normal;color:var(--orange);font-size:16px}
+.vybz-spotlight-card{position:relative;isolation:isolate;overflow:hidden}
+.vybz-spotlight-card:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(280px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,112,69,.28),transparent 72%);transition:opacity .25s ease}
+.vybz-spotlight-card:hover:after{opacity:1}
+.vybz-spotlight-card>*{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.vybz-magic-marquee-track{transform:none!important;animation:none!important}.vybz-spotlight-card:after{display:none}}
