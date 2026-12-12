@@ -17,85 +17,58 @@ export default function MotionRuntime() {
   });
 
   useEffect(() => {
-    const media = gsap.matchMedia();
-    let lenis: Lenis | undefined;
-    let lenisTick: ((time: number) => void) | undefined;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
 
-    media.add(
-      {
-        reduceMotion: "(prefers-reduced-motion: reduce)",
-        motionOK: "(prefers-reduced-motion: no-preference)",
-      },
-      (context) => {
-        const { reduceMotion } = context.conditions as {
-          reduceMotion: boolean;
-          motionOK: boolean;
-        };
+    const lenis = new Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false });
+    const onScroll = () => ScrollTrigger.update();
+    const tick = (time: number) => lenis.raf(time * 1000);
 
-        if (reduceMotion) {
-          gsap.set(
-            ".manifesto, .new-scenes, .new-events, .new-artist-band, .motion-design-stage, .motion-concepts, .social-hub, .new-scene, .event-list-row",
-            { clearProps: "all" },
-          );
-          return;
-        }
+    lenis.on("scroll", onScroll);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
-        lenis = new Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false });
-        lenis.on("scroll", ScrollTrigger.update);
-        lenisTick = (time) => lenis?.raf(time * 1000);
-        gsap.ticker.add(lenisTick);
-        gsap.ticker.lagSmoothing(0);
+    const context = gsap.context(() => {
+      const targets = gsap.utils.toArray<HTMLElement>(
+        ".manifesto, .new-scenes, .new-events, .new-artist-band, .motion-design-stage, .motion-concepts, .social-hub",
+      );
 
-        const targets = gsap.utils.toArray<HTMLElement>(
-          ".manifesto, .new-scenes, .new-events, .new-artist-band, .motion-design-stage, .motion-concepts, .social-hub",
-        );
-
-        targets.forEach((element) => {
-          gsap.fromTo(
-            element,
-            { autoAlpha: 0, y: 42, filter: "blur(8px)" },
-            {
-              autoAlpha: 1,
-              y: 0,
-              filter: "blur(0px)",
-              duration: 0.9,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: element,
-                start: "top 88%",
-                once: true,
-              },
-            },
-          );
-        });
-
+      targets.forEach((element) => {
         gsap.fromTo(
-          ".new-scene, .event-list-row",
-          { y: 22, autoAlpha: 0 },
+          element,
+          { autoAlpha: 0, y: 42, filter: "blur(8px)" },
           {
-            y: 0,
             autoAlpha: 1,
-            duration: 0.65,
-            stagger: 0.075,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".new-scenes, .new-events",
-              start: "top 82%",
-              once: true,
-            },
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true },
           },
         );
+      });
 
-        return () => {
-          ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-          gsap.killTweensOf(
-            ".manifesto, .new-scenes, .new-events, .new-artist-band, .motion-design-stage, .motion-concepts, .social-hub, .new-scene, .event-list-row",
-          );
-        };
-      },
-    );
+      gsap.fromTo(
+        ".new-scene, .event-list-row",
+        { y: 22, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.65,
+          stagger: 0.075,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ".new-scenes", start: "top 82%", once: true },
+        },
+      );
+    });
 
-    return () => {\n      if (lenisTick) gsap.ticker.remove(lenisTick);\n      lenis?.destroy();\n      media.revert();\n    };
+    return () => {
+      context.revert();
+      lenis.off("scroll", onScroll);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      gsap.ticker.lagSmoothing(500, 33);
+    };
   }, []);
 
   return (
