@@ -3,7 +3,7 @@
 import { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, MeshDistortMaterial, Sparkles } from "@react-three/drei";
-import type { Mesh } from "three";
+import type { Group, Mesh } from "three";
 
 function Core() {
   const mesh = useRef<Mesh>(null);
@@ -31,7 +31,7 @@ function Core() {
 }
 
 function Orbit({ radius, rotation, speed }: { radius: number; rotation: [number, number, number]; speed: number }) {
-  const group = useRef<THREE.Group>(null);
+  const group = useRef<Group>(null);
   useFrame((_, delta) => {
     if (group.current) group.current.rotation.z += delta * speed;
   });
