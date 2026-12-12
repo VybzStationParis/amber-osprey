@@ -334,3 +334,11 @@ input,select{accent-color:var(--orange)}
 @media(max-width:850px){.social-page{grid-template-columns:1fr}.social-rail{position:relative;height:auto;padding:15px 18px;border-right:0;border-bottom:1px solid #ffffff20}.social-rail nav{display:flex;overflow:auto;gap:5px;margin:15px 0 0}.social-rail nav a{white-space:nowrap;padding:10px}.social-rail .rail-bottom{display:none}.social-layout{grid-template-columns:1fr}.social-aside{grid-template-columns:1fr 1fr}.social-orbit{width:110px;height:110px}.social-orbit b{font-size:42px}.social-hub-head h1{font-size:62px}}
 @media(max-width:560px){.social-main{padding:0 14px 30px}.social-topbar span{display:none}.social-hub{padding-top:25px}.social-orbit{display:none}.social-hub-head h1{font-size:52px}.member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-aside{grid-template-columns:1fr}.composer-card{padding:13px}.composer-actions span{max-width:150px;line-height:1.5}.post-actions{gap:12px}.post-actions button,.post-actions a{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.social-orbit,.social-hub-head h1:after,.social-post,.member-card,.motion-ticker span,.motion-scanline,.community-pulse i,.artist-spectrum i,.feed-signal b{animation:none!important}}
+
+
+/* Motion stack: GSAP scroll choreography + Motion progress */
+.vybz-scroll-progress{position:fixed;inset:0 auto auto 0;width:100%;height:3px;background:var(--orange);z-index:1000;pointer-events:none;box-shadow:0 0 16px #ff512899;will-change:transform}
+@media (prefers-reduced-motion: reduce){
+  .vybz-scroll-progress{display:none}
+  .manifesto,.new-scenes,.new-events,.new-artist-band,.motion-design-stage,.motion-concepts,.social-hub,.new-scene,.event-list-row{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+}
