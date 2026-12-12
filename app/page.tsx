@@ -43,7 +43,7 @@ export default function Home(){
       </section>
       <section className="new-scenes">
         <div className="new-section-head"><div><span>02 / EXPLORE LES UNIVERS</span><h2>LES SCÈNES<br/><em>SONT À NOUS.</em></h2></div><a href="/communautes">TOUTES LES COMMUNAUTÉS ↗</a></div>
-        <div className="new-scene-grid">{scenes.map((s,i)=><SpotlightCard href={s.href} key={s.name} className="new-scene" style={{backgroundImage:"linear-gradient(0deg,#080706 0%,rgba(0,0,0,.05) 80%),url("+s.image+")"}}><small>0{i+1} / SCÈNE</small><b>{s.name}</b><span>{s.sub}</span><i>↗</i></a>)}</div>
+        <div className="new-scene-grid">{scenes.map((s,i)=><SpotlightCard href={s.href} key={s.name} className="new-scene" style={{backgroundImage:"linear-gradient(0deg,#080706 0%,rgba(0,0,0,.05) 80%),url("+s.image+")"}}><small>0{i+1} / SCÈNE</small><b>{s.name}</b><span>{s.sub}</span><i>↗</i></SpotlightCard>)}</div>
       </section>
       <section className="new-events" id="agenda">
         <div className="new-section-head"><div><span>03 / LE CALENDRIER VYBZ</span><h2>ON SE RETROUVE<br/><em>OÙ CE SOIR ?</em></h2></div><a href="/explorer#agenda">TOUS LES ÉVÉNEMENTS ↗</a></div>
