@@ -1,6 +1,7 @@
 import ScrollFilm from "./components/ScrollFilm";
 import MotionDesignStage from "./components/MotionDesignStage";
 import MotionConcepts from "./components/MotionConcepts";
+import VybzOrbitalScene from "./components/VybzOrbitalScene";
 
 const scenes = [
   {name:"KOMPA",sub:"HAÏTI · DIASPORA",image:"https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=85",href:"/communautes/kompa"},
@@ -33,6 +34,7 @@ export default function Home(){
       <header className="new-top"><a href="/explorer">DÉCOUVRIR</a><span>UNE PLATEFORME · MILLE CULTURES</span><div><a href="/discussions">DISCUSSIONS</a><a href="/messages">MESSAGES</a><a href="/profil">LACRYS ◉</a></div></header>
       <ScrollFilm/>
       <MotionDesignStage/>
+      <section className="vybz-orbital-section"><div className="vybz-orbital-copy"><span>VYBZ / DIGITAL SCULPTURE 002</span><h2>THE SOUND<br/><em>TAKES SHAPE.</em></h2><p>Une identité vivante, entre énergie caribéenne, mouvement et culture digitale.</p></div><VybzOrbitalScene/><div className="vybz-orbital-caption">48°51 N · 02°21 E <i/> CULTURE IN MOTION</div></section>
       <section className="manifesto">
         <div className="manifesto-index">01 / NOTRE MOUVEMENT</div>
         <div><p>VYBZ, C'EST PLUS QU'UN SON.</p><h2>UNE SCÈNE.<br/><em>UNE FAMILLE.</em><br/>UN MOUVEMENT.</h2></div>
