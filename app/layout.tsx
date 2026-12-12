@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "lenis/dist/lenis.css";
 import ScrollEffects from "./components/ScrollEffects";
 import MotionRuntime from "./components/MotionRuntime";
 
