@@ -22,13 +22,13 @@ const SEED: Party[] = [
 
 export default function LiveMap(){
  const mapEl=useRef<HTMLDivElement>(null), map=useRef<GoogleMap | null>(null), geocoder=useRef<GoogleGeocoder | null>(null), markers=useRef<GoogleMarker[]>([]);
- const [ready,setReady]=useState(false),[error,setError]=useState(""),[satellite,setSatellite]=useState(true);
+ const [ready,setReady]=useState(false),[error,setError]=useState(KEY ? "" : "La carte satellite Google attend la clé API du projet."),[satellite,setSatellite]=useState(true);
  const [search,setSearch]=useState(""),[title,setTitle]=useState(""),[address,setAddress]=useState(""),[genre,setGenre]=useState("Dancehall"),[date,setDate]=useState("");
  const [district,setDistrict]=useState(""),[parties,setParties]=useState<Party[]>(SEED),[notice,setNotice]=useState("");
 
  useEffect(()=>{try{const saved=localStorage.getItem("vybz-map-parties");if(saved)setParties([...SEED,...JSON.parse(saved)])}catch{}},[]); // eslint-disable-line react-hooks/set-state-in-effect
  useEffect(()=>{
-  if(!KEY){setError("La carte satellite Google attend la clé API du projet.");return}
+  if(!KEY)return
   let cancelled=false;
   const start=()=>{
    if(cancelled||!window.google||!mapEl.current)return;
