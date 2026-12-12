@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,6 +18,8 @@ export default function MotionRuntime() {
 
   useEffect(() => {
     const media = gsap.matchMedia();
+    let lenis: Lenis | undefined;
+    let lenisTick: ((time: number) => void) | undefined;
 
     media.add(
       {
@@ -36,6 +39,12 @@ export default function MotionRuntime() {
           );
           return;
         }
+
+        lenis = new Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false });
+        lenis.on("scroll", ScrollTrigger.update);
+        lenisTick = (time) => lenis?.raf(time * 1000);
+        gsap.ticker.add(lenisTick);
+        gsap.ticker.lagSmoothing(0);
 
         const targets = gsap.utils.toArray<HTMLElement>(
           ".manifesto, .new-scenes, .new-events, .new-artist-band, .motion-design-stage, .motion-concepts, .social-hub",
@@ -86,7 +95,7 @@ export default function MotionRuntime() {
       },
     );
 
-    return () => media.revert();
+    return () => {\n      if (lenisTick) gsap.ticker.remove(lenisTick);\n      lenis?.destroy();\n      media.revert();\n    };
   }, []);
 
   return (
