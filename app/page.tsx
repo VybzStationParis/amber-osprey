@@ -1,5 +1,6 @@
 import ScrollFilm from "./components/ScrollFilm";
 import MotionDesignStage from "./components/MotionDesignStage";
+import MotionConcepts from "./components/MotionConcepts";
 
 const scenes = [
   {name:"KOMPA",sub:"HAÏTI · DIASPORA",image:"https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=85",href:"/communautes/kompa"},
@@ -23,13 +24,13 @@ export default function Home(){
         <a href="/explorer">02 <span>Explorer</span></a>
         <a href="/map">03 <span>Carte LIVE</span></a>
         <a href="/communautes">04 <span>Communautés</span></a>
-        <a href="/artistes">05 <span>Artistes</span></a>
+        <a href="/artistes">05 <span>Artistes</span></a>\n        <a href="/discussions">06 <span>Discussions</span></a>\n        <a href="/abonnes">07 <span>Abonnés</span></a>
       </nav>
       <div className="rail-social"><span>PARIS / FRANCE</span><span>LES CULTURES SE VIVENT ENSEMBLE.</span></div>
       <a className="rail-profile" href="/profil"><b>L</b><span>DJ LACRYS<small>ESPACE PERSONNEL</small></span><i>↗</i></a>
     </aside>
     <div className="new-main">
-      <header className="new-top"><a href="/explorer">DÉCOUVRIR</a><span>UNE PLATEFORME · MILLE CULTURES</span><div><a href="/messages">MESSAGES</a><a href="/profil">LACRYS ◉</a></div></header>
+      <header className="new-top"><a href="/explorer">DÉCOUVRIR</a><span>UNE PLATEFORME · MILLE CULTURES</span><div><a href="/discussions">DISCUSSIONS</a><a href="/messages">MESSAGES</a><a href="/profil">LACRYS ◉</a></div></header>
       <ScrollFilm/>
       <MotionDesignStage/>
       <section className="manifesto">
@@ -53,7 +54,7 @@ export default function Home(){
         <div><span>04 / VYBZ ORIGINALS · FOCUS ARTISTE</span><h2>LES VISAGES<br/>DE <em>LA SCÈNE.</em></h2><p>Découvre les artistes, DJs et collectifs qui façonnent le son d'aujourd'hui.</p><a href="/artistes">RENCONTRER LES ARTISTES ↗</a></div>
         <a className="artist-band-card" href="/artistes"><span>ARTISTE À DÉCOUVRIR</span><b>SHENSEEA</b><small>DANCEHALL · JAMAÏQUE</small><i>↗</i></a>
       </section>
-      <footer className="new-footer"><a className="new-brand" href="/">VYBZ<span>STATION FRANCE</span></a><span>PARIS · FRANCE · DIASPORA</span><span>© 2026 VYBZ STATION FRANCE</span></footer>
+      <MotionConcepts variant="feed"/>\n      <footer className="new-footer"><a className="new-brand" href="/">VYBZ<span>STATION FRANCE</span></a><span>PARIS · FRANCE · DIASPORA</span><span>© 2026 VYBZ STATION FRANCE</span></footer>
     </div>
   </main>
 }
