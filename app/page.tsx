@@ -1,4 +1,5 @@
 import ScrollFilm from "./components/ScrollFilm";
+import MotionDesignStage from "./components/MotionDesignStage";
 
 const scenes = [
   {name:"KOMPA",sub:"HAÏTI · DIASPORA",image:"https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=85",href:"/communautes/kompa"},
@@ -30,6 +31,7 @@ export default function Home(){
     <div className="new-main">
       <header className="new-top"><a href="/explorer">DÉCOUVRIR</a><span>UNE PLATEFORME · MILLE CULTURES</span><div><a href="/messages">MESSAGES</a><a href="/profil">LACRYS ◉</a></div></header>
       <ScrollFilm/>
+      <MotionDesignStage/>
       <section className="manifesto">
         <div className="manifesto-index">01 / NOTRE MOUVEMENT</div>
         <div><p>VYBZ, C'EST PLUS QU'UN SON.</p><h2>UNE SCÈNE.<br/><em>UNE FAMILLE.</em><br/>UN MOUVEMENT.</h2></div>
