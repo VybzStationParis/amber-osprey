@@ -11,6 +11,8 @@ const data:Record<string,{name:string;sub:string;desc:string;tone:string;bg:stri
  zouk:{name:"ZOUK",sub:"ISLAND LOVE & LEGACY",desc:"Des Antilles aux scènes internationales, le Zouk rassemble les générations autour de ses mélodies, de ses voix et de ses histoires.",tone:"#74d6d1",bg:"https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1800&q=90",origin:"ANTILLES",style:"ZOUK · ZOUK LOVE · RETRO · NEW WAVE",members:"8,9 K",quote:"LA MUSIQUE NOUS RELIE.",topics:["Zouk classics","Zouk love","New releases","Live sessions"]},
  afro:{name:"AFRO",sub:"ONE CONTINENT, MANY SOUNDS",desc:"Afrobeats, afro-fusion et scènes hybrides : un espace pour découvrir les sons, artistes et cultures du continent et de sa diaspora.",tone:"#ff9b43",bg:"https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=90",origin:"AFRIQUE & DIASPORA",style:"AFROBEATS · AFRO-FUSION · ALTÉ",members:"18,2 K",quote:"SOUNDS WITHOUT BORDERS.",topics:["Afrobeats","Afro-fusion","New African sound","Dance & culture"]}
 };
+export const instant = false;
+
 export async function generateStaticParams() {
   return Object.keys(data).map((slug) => ({ slug }));
 }
