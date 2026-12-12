@@ -22,7 +22,7 @@ export default function Home(){
         <a href="/explorer">02 <span>Explorer</span></a>
         <a href="/map">03 <span>Carte LIVE</span></a>
         <a href="/communautes">04 <span>Communautés</span></a>
-        <a href="/artistes/kalash-b">05 <span>Artistes</span></a>
+        <a href="/artistes">05 <span>Artistes</span></a>
       </nav>
       <div className="rail-social"><span>PARIS / FRANCE</span><span>LES CULTURES SE VIVENT ENSEMBLE.</span></div>
       <a className="rail-profile" href="/profil"><b>L</b><span>DJ LACRYS<small>ESPACE PERSONNEL</small></span><i>↗</i></a>
@@ -48,8 +48,8 @@ export default function Home(){
       </section>
       <section className="new-artist-band">
         <div className="artist-band-image"/>
-        <div><span>04 / VYBZ ORIGINALS · FOCUS ARTISTE</span><h2>LES VISAGES<br/>DE <em>LA SCÈNE.</em></h2><p>Découvre les artistes, DJs et collectifs qui façonnent le son d'aujourd'hui.</p><a href="/artistes/kalash-b">RENCONTRER LES ARTISTES ↗</a></div>
-        <a className="artist-band-card" href="/artistes/kalash-b"><span>ARTISTE À DÉCOUVRIR</span><b>KALASH B</b><small>DANCEHALL · AFRO-CARIBÉEN</small><i>↗</i></a>
+        <div><span>04 / VYBZ ORIGINALS · FOCUS ARTISTE</span><h2>LES VISAGES<br/>DE <em>LA SCÈNE.</em></h2><p>Découvre les artistes, DJs et collectifs qui façonnent le son d'aujourd'hui.</p><a href="/artistes">RENCONTRER LES ARTISTES ↗</a></div>
+        <a className="artist-band-card" href="/artistes"><span>ARTISTE À DÉCOUVRIR</span><b>SHENSEEA</b><small>DANCEHALL · JAMAÏQUE</small><i>↗</i></a>
       </section>
       <footer className="new-footer"><a className="new-brand" href="/">VYBZ<span>STATION FRANCE</span></a><span>PARIS · FRANCE · DIASPORA</span><span>© 2026 VYBZ STATION FRANCE</span></footer>
     </div>
