@@ -44,10 +44,11 @@ export default function LiveMap(){
  },[]);
  useEffect(()=>{
   if(!ready||!map.current||!window.google)return;
+  const google = window.google;
   markers.current.forEach(m=>m.setMap(null));markers.current=[];
   parties.forEach(p=>{
-   const marker=new window.google.maps.Marker({map:map.current,position:{lat:p.lat,lng:p.lng},title:p.title,icon:{path:window.google.maps.SymbolPath.CIRCLE,scale:9,fillColor:"#ff571f",fillOpacity:1,strokeColor:"#fff1e8",strokeWeight:2}});
-   const info=new window.google.maps.InfoWindow({content:`<div style="font:13px Arial;color:#17100d;min-width:170px"><b>${p.title.replace(/</g,"&lt;")}</b><br/>${p.genre} · ${p.district}<br/><small>${p.address.replace(/</g,"&lt;")}</small></div>`});
+   const marker=new google.maps.Marker({map:map.current,position:{lat:p.lat,lng:p.lng},title:p.title,icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:"#ff571f",fillOpacity:1,strokeColor:"#fff1e8",strokeWeight:2}});
+   const info=new google.maps.InfoWindow({content:`<div style="font:13px Arial;color:#17100d;min-width:170px"><b>${p.title.replace(/</g,"&lt;")}</b><br/>${p.genre} · ${p.district}<br/><small>${p.address.replace(/</g,"&lt;")}</small></div>`});
    marker.addListener("click",()=>info.open({map:map.current,anchor:marker}));markers.current.push(marker);
   });
  },[ready,parties]);
