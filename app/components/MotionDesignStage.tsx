@@ -1,5 +1,7 @@
 "use client";
 
+import Marquee from "./magicui/Marquee";
+
 import { useEffect, useRef } from "react";
 
 export default function MotionDesignStage() {
@@ -37,6 +39,6 @@ export default function MotionDesignStage() {
       <span className="motion-coordinate motion-coordinate-left">48°51' N<br/>02°21' E</span>
       <span className="motion-coordinate motion-coordinate-right">BASS / CULTURE<br/>EST. 2026</span>
     </div>
-    <div className="motion-marquee" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><span key={i}>NO BORDERS <b>✳</b> JUST RHYTHM <b>✳</b> ONE CULTURE <b>✳</b> MANY VYBZ <b>✳</b></span>)}</div></div>
+    <Marquee items={["NO BORDERS", "JUST RHYTHM", "ONE CULTURE", "MANY VYBZ"]} />
   </section>;
 }
