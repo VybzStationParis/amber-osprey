@@ -138,3 +138,58 @@ body{background:#070706;color:var(--paper);background-image:radial-gradient(elli
 @media(max-width:1000px){.map-bottom-grid{grid-template-columns:1fr}.artist-real-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-map-toolbar{grid-template-columns:1fr}.map-search-box{max-width:none}}
 @media(max-width:700px){.map-page-live{padding:0 13px 20px!important}.map-page-live>.topbar{height:55px}.map-page-live>.topbar .search-pill{display:none}.live-map-toolbar{padding:22px 0;gap:15px}.live-map-toolbar h1{font-size:62px}.live-map-toolbar p{font-size:7px;line-height:1.7}.map-search-box>div{flex-direction:column}.map-search-box button{padding:12px}.map-view-tools{flex-wrap:wrap;padding:9px}.map-view-tools>span:first-child{width:100%}.map-party-count{margin-left:auto}.real-map-frame{min-height:410px;height:58vh}.map-create-panel,.map-events-panel{padding:16px}.map-form-pair{grid-template-columns:1fr}.artist-directory{padding:0 13px 20px}.artist-directory-hero{padding:45px 18px;min-height:330px}.artist-directory-hero h1{font-size:66px}.artist-filter-title{font-size:6px;gap:10px}.artist-real-grid{grid-template-columns:1fr 1fr;gap:7px}.artist-real-card{min-height:230px}.artist-real-info{padding:12px}.artist-real-info h2{font-size:24px}.artist-real-info>span,.artist-real-info p,.artist-real-info small,.artist-real-info>a{font-size:6px}.artist-card-backdrop>span{font-size:60px}}
 @media(prefers-reduced-motion:reduce){.home-editorial-grid,.home-community-section,.home-lower-grid,.new-scenes,.new-events,.new-artist-band,.community-mosaic,.artist-real-grid{animation:none}.home-genre-card,.new-scene,.community-tile,.artist-real-card{transition:none}}
+
+
+/* VYBZ editorial motion system — progressive enhancement */
+:root{--motion-fast:160ms;--motion-ui:240ms;--motion-editorial:520ms;--ease-vybz:cubic-bezier(.2,.75,.25,1)}
+html{scroll-padding-top:84px}
+body{overflow-x:hidden}
+a,button,input,select{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+button,a{transition:color var(--motion-fast) ease,border-color var(--motion-fast) ease,background-color var(--motion-fast) ease,box-shadow var(--motion-ui) var(--ease-vybz),transform var(--motion-ui) var(--ease-vybz)}
+.vybz-scroll-progress{position:fixed;z-index:1000;inset:0 auto auto 0;width:100%;height:3px;pointer-events:none;background:var(--orange);transform:scaleX(0);transform-origin:left center}
+@supports (animation-timeline:scroll()){
+ .vybz-scroll-progress{animation:vybz-progress linear both;animation-timeline:scroll(root block)}
+ @keyframes vybz-progress{to{transform:scaleX(1)}}
+}
+@supports (animation-timeline:view()) and (animation-range:entry 0% cover 30%){
+ .new-main .manifesto,.new-main .new-scenes,.new-main .new-events,.new-main .new-artist-band,
+ .community-mosaic>.community-tile,.artist-real-card,.scene-card,.editorial-grid>*,
+ .media-wide,.map-create-panel,.map-events-panel{
+  animation:vybz-enter .75s var(--ease-vybz) both;
+  animation-timeline:view();
+  animation-range:entry 0% cover 28%;
+ }
+ @keyframes vybz-enter{from{opacity:.15;transform:translateY(38px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+.motion-ready [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .62s var(--ease-vybz) var(--reveal-delay,0ms),transform .62s var(--ease-vybz) var(--reveal-delay,0ms)}
+.motion-ready [data-reveal].is-revealed{opacity:1;transform:translateY(0)}
+.vybz-app .side-rail{background:linear-gradient(180deg,#0d0b0a,#080807 72%);border-right-color:rgba(255,81,40,.22)}
+.vybz-app .side-rail nav a{min-height:44px;display:flex;align-items:center;border:1px solid transparent;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+.vybz-app .side-rail nav a:hover{border-color:rgba(255,81,40,.35);transform:translateX(3px);background:#21130f}
+.vybz-app .side-rail nav .nav-active{background:linear-gradient(100deg,#ff5128,#b93416);box-shadow:0 8px 28px #ff512822}
+.vybz-app .topbar{border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:4px}
+.vybz-app .search-pill{border-color:#49352c;background:linear-gradient(110deg,#171310,#100e0d);transition:border-color .2s ease,box-shadow .2s ease}
+.vybz-app .search-pill:hover{border-color:var(--orange);box-shadow:0 0 0 3px #ff512814}
+.artist-real-card,.community-tile,.scene-card,.editorial-lead,.artist-tile,.event-main,.event-list-row,.new-scene,.map-event-item{transition:transform .35s var(--ease-vybz),border-color .25s ease,box-shadow .35s ease,filter .35s ease}
+.artist-real-card:hover,.community-tile:hover,.scene-card:hover,.editorial-lead:hover,.artist-tile:hover,.event-main:hover,.new-scene:hover{transform:translateY(-5px);border-color:var(--orange);box-shadow:0 18px 48px #0008,0 0 0 1px #ff51282b}
+.artist-real-card:hover .artist-card-backdrop{filter:saturate(1.2) contrast(1.05)}
+.artist-real-info a,.artist-band-card,.film-cta,.orange-button,.map-submit{transition:transform .2s var(--ease-vybz),box-shadow .2s ease,background-color .2s ease}
+.artist-real-info a:hover,.artist-band-card:hover,.film-cta:hover,.orange-button:hover,.map-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px #ff51283a}
+.artist-real-info a,.map-submit,.orange-button{min-height:44px}
+.new-section-head>a,.new-footer a,.site-footer a{transition:color .2s ease}
+.new-section-head>a:hover,.new-footer a:hover,.site-footer a:hover{color:var(--orange)}
+.map-event-item{min-height:64px}
+.map-event-item:hover{background:#21130f;transform:translateX(3px)}
+input,select{accent-color:var(--orange)}
+::selection{background:var(--orange);color:#110b08}
+@media(max-width:700px){
+ .vybz-scroll-progress{height:2px}
+ .vybz-app .side-rail nav a{min-height:48px}
+ .artist-real-card:hover,.community-tile:hover,.scene-card:hover,.editorial-lead:hover,.artist-tile:hover,.event-main:hover,.new-scene:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .motion-ready [data-reveal]{opacity:1;transform:none}
+ .vybz-scroll-progress{display:none}
+}
