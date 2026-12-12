@@ -9,7 +9,7 @@ const seed:Post[]=[
 export default function SocialHub({mode="feed"}:{mode?:"feed"|"members"|"messages"|"notifications"|"notifications"}) {
  const [posts,setPosts]=useState(seed),[draft,setDraft]=useState(""),[filter,setFilter]=useState("TOUT"),[following,setFollowing]=useState<string[]>([]);
  const [ready,setReady]=useState(false);
- useEffect(()=>{try{const raw=localStorage.getItem("vybz-social-posts");if(raw)setPosts(JSON.parse(raw))}catch{}setReady(true)},[]);
+ useEffect(()=>{try{const raw=localStorage.getItem("vybz-social-posts");if(raw)setPosts(JSON.parse(raw))}catch{}setReady(true)},[]); // eslint-disable-line react-hooks/set-state-in-effect -- hydrate persisted demo posts after the client mounts.
  const save=(next:Post[])=>{setPosts(next);try{localStorage.setItem("vybz-social-posts",JSON.stringify(next))}catch{}};
  const visible=useMemo(()=>filter==="TOUT"?posts:posts.filter(p=>p.scene===filter),[posts,filter]);
  const publish=()=>{if(!draft.trim())return;save([{id:Date.now(),name:"DJ Lacrys",handle:"@lacrys.dj",scene:"VYBZ",time:"À l'instant",body:draft.trim(),likes:0,comments:0,liked:false},...posts]);setDraft("")};
