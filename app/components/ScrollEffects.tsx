@@ -14,6 +14,7 @@ export default function ScrollEffects() {
 
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>(SELECTORS));
+    document.documentElement.classList.add("motion-ready");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || !("IntersectionObserver" in window)) {
       nodes.forEach((node) => node.classList.add("is-revealed"));
@@ -34,7 +35,10 @@ export default function ScrollEffects() {
       observer.observe(node);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("motion-ready");
+    };
   }, [pathname]);
 
   return <div className="vybz-scroll-progress" aria-hidden="true" />;
