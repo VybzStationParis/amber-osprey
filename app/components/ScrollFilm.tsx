@@ -11,7 +11,6 @@ const FILM = "https://player.vimeo.com/external/342571552.hd.mp4?s=6aa6f164de381
 export default function ScrollFilm() {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = section.current;
@@ -45,9 +44,6 @@ export default function ScrollFilm() {
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             root.style.setProperty("--film-progress", String(self.progress));
-            if (progress.current) {
-              progress.current.style.transform = `scaleX(${self.progress})`;
-            }
           },
         },
       });
@@ -107,7 +103,7 @@ export default function ScrollFilm() {
         <div className="film-stamp">VYBZ<br /><b>FRANCE</b><i>✳</i></div>
         <div className="film-bottom">
           <span>FAIS DÉFILER POUR VIVRE L'EXPÉRIENCE</span>
-          <div className="film-progress"><i ref={progress} /></div>
+          <div className="film-progress"><i /></div>
           <span>SCROLL ↓</span>
         </div>
       </div>
