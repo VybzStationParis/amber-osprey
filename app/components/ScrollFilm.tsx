@@ -6,101 +6,93 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FILM = "https://player.vimeo.com/external/342571552.hd.mp4?s=6aa6f164de3812abadff3dde86d19f7a074a8a66&profile_id=175&oauth2_token_id=57447761";
-
 export default function ScrollFilm() {
   const section = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const root = section.current;
-    const media = video.current;
-    if (!root || !media) return;
-
+    if (!root) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      media.pause();
-      return;
-    }
+    if (reduceMotion) return;
 
-    let tween: gsap.core.Tween | undefined;
-    let context: gsap.Context | undefined;
+    const context = gsap.context(() => {
+      gsap.set(".film-kicker, .scroll-film-copy h1, .film-sub, .film-cta", { autoAlpha: 0, y: 24 });
+      gsap.timeline({ defaults: { ease: "power3.out" } })
+        .to(".film-kicker", { autoAlpha: 1, y: 0, duration: 0.55 })
+        .to(".scroll-film-copy h1", { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12 }, "-=0.2")
+        .to(".film-sub, .film-cta", { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.12 }, "-=0.35")
+        .from(".film-record-wrap", { autoAlpha: 0, scale: 0.72, rotate: -18, duration: 1.15, ease: "back.out(1.35)" }, "-=0.8")
+        .from(".film-stamp", { autoAlpha: 0, scale: 0.7, rotate: -16, duration: 0.65 }, "-=0.8");
 
-    const setup = () => {
-      if (!Number.isFinite(media.duration) || media.duration <= 0) return;
-      tween?.scrollTrigger?.kill();
-      tween?.kill();
-      media.pause();
-      media.currentTime = 0;
-
-      tween = gsap.to(media, {
-        currentTime: Math.max(0, media.duration - 0.08),
-        ease: "none",
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.45,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            root.style.setProperty("--film-progress", String(self.progress));
-          },
-        },
+      ScrollTrigger.create({
+        trigger: root,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.5,
+        onUpdate: (self) => root.style.setProperty("--film-progress", String(self.progress)),
       });
+      gsap.to(".film-record-wrap", {
+        y: -54,
+        rotate: 8,
+        scale: 1.06,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.8 },
+      });
+      gsap.to(".scroll-film-copy", {
+        y: -85,
+        autoAlpha: 0.25,
+        ease: "none",
+        scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.8 },
+      });
+    }, root);
 
-      context = gsap.context(() => {
-        const intro = gsap.timeline({
-          scrollTrigger: {
-            trigger: root,
-            start: "top 70%",
-            once: true,
-          },
-        });
-        intro.from(".film-kicker", { y: 18, autoAlpha: 0, duration: 0.5, ease: "power3.out" })
-          .from(".scroll-film-copy h1", { y: 55, autoAlpha: 0, duration: 0.9, stagger: 0.12, ease: "power4.out" }, "-=0.2")
-          .from(".film-sub, .film-cta", { y: 18, autoAlpha: 0, duration: 0.55, stagger: 0.12 }, "-=0.35")
-          .from(".film-stamp", { scale: 0.72, rotation: -18, autoAlpha: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=0.65");
-      }, root);
-
-      ScrollTrigger.refresh();
+    let frame = 0;
+    const move = (event: PointerEvent) => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = root.getBoundingClientRect();
+        root.style.setProperty("--pointer-x", ((event.clientX - rect.left) / rect.width * 100) + "%");
+        root.style.setProperty("--pointer-y", ((event.clientY - rect.top) / rect.height * 100) + "%");
+      });
     };
-
-    media.addEventListener("loadedmetadata", setup);
-    if (media.readyState >= 1) setup();
-
+    root.addEventListener("pointermove", move);
     return () => {
-      media.removeEventListener("loadedmetadata", setup);
-      tween?.scrollTrigger?.kill();
-      tween?.kill();
-      context?.revert();
+      if (frame) cancelAnimationFrame(frame);
+      root.removeEventListener("pointermove", move);
+      context.revert();
     };
   }, []);
 
   return (
-    <section className="scroll-film" ref={section} aria-label="Film VYBZ contrôlé par le défilement">
+    <section className="scroll-film" ref={section} aria-label="VYBZ, expérience musicale animée">
       <div className="scroll-film-pin">
-        <video
-          ref={video}
-          className="scroll-film-video"
-          muted
-          playsInline
-          preload="auto"
-          poster="https://images.pexels.com/videos/2499611/free-video-2499611.jpg?auto=compress&cs=tinysrgb&w=1800"
-        >
-          <source src={FILM} type="video/mp4" />
-        </video>
-        <div className="scroll-film-shade" />
+        <div className="scroll-film-ambience" aria-hidden="true"/>
         <div className="scroll-film-top">
           <span className="eyebrow"><i /> VYBZ STATION FRANCE</span>
           <span className="film-count">PARIS · CARAÏBES · AFRIQUE</span>
         </div>
         <div className="scroll-film-copy">
           <p className="film-kicker">UNE CULTURE. DES MILLIERS DE VOIX.</p>
-          <h1>ON NE SUIT PAS<br />LA CULTURE.<br /><em>ON LA FAIT.</em></h1>
+          <h1>ON NE SUIT PAS<br/>LA CULTURE.<br/><em>ON LA FAIT.</em></h1>
           <p className="film-sub">LES SONS NOUS RASSEMBLENT. LES LIEUX NOUS CONNECTENT. LES VYBZ NOUS FONT AVANCER.</p>
           <a className="film-cta" href="/explorer">ENTRER DANS L'UNIVERS <span>↗</span></a>
         </div>
-        <div className="film-stamp">VYBZ<br /><b>FRANCE</b><i>✳</i></div>
+        <div className="film-visual" aria-hidden="true">
+          <div className="film-glow"/>
+          <div className="film-record-wrap">
+            <div className="film-record">
+              <div className="film-record-grooves"/>
+              <div className="film-record-label"><b>VYBZ</b><span>STATION FRANCE</span><i/></div>
+            </div>
+            <div className="film-record-shine"/>
+          </div>
+          <div className="film-tonearm"><i/><b/></div>
+          <div className="film-deck-line"/>
+          <div className="film-float-note note-one">BASS<br/><b> CULTURE</b></div>
+          <div className="film-float-note note-two">48°51 N<br/><b>02°21 E</b></div>
+          <div className="film-pulse pulse-one"/><div className="film-pulse pulse-two"/>
+        </div>
+        <div className="film-stamp">VYBZ<br/><b>FRANCE</b><i>✳</i></div>
         <div className="film-bottom">
           <span>FAIS DÉFILER POUR VIVRE L'EXPÉRIENCE</span>
           <div className="film-progress"><i /></div>
