@@ -3,6 +3,7 @@ name: VYBZ quality gate
 on:
   push:
     branches:
+      - main
       - rebuild/vybz-foundation
   pull_request:
     branches:
