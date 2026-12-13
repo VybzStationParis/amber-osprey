@@ -12,11 +12,7 @@ const scenes = [
   {name:"AMAPIANO",sub:"AFRIQUE DU SUD",image:"https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85",href:"/communautes/amapiano"},
   {name:"AFRO",sub:"AFRIQUE · DIASPORA",image:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85",href:"/communautes/afro"}
 ];
-const events = [
-  {date:"15",month:"MAR",name:"KOMPA NIGHT",place:"Le Cabaret Sauvage · Paris",time:"23H — 05H",image:"https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85"},
-  {date:"22",month:"MAR",name:"DANCEHALL VOLUME",place:"La Bellevilloise · Paris",time:"22H — 04H",image:"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=85"},
-  {date:"29",month:"MAR",name:"AFRO VYBZ",place:"Dock B · Pantin",time:"21H — 03H",image:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85"}
-];
+
 export default function Home(){
   return <main className="vybz-new">
     <aside className="new-rail">
@@ -48,16 +44,17 @@ export default function Home(){
         <div className="new-scene-grid">{scenes.map((s,i)=><SpotlightCard href={s.href} key={s.name} className="new-scene" style={{backgroundImage:"linear-gradient(0deg,#080706 0%,rgba(0,0,0,.05) 80%),url("+s.image+")"}}><small>0{i+1} / SCÈNE</small><b>{s.name}</b><span>{s.sub}</span><i>↗</i></SpotlightCard>)}</div>
       </section>
       <section className="new-events" id="agenda">
-        <div className="new-section-head"><div><span>03 / LE CALENDRIER VYBZ</span><h2>ON SE RETROUVE<br/><em>OÙ CE SOIR ?</em></h2></div><a href="/explorer#agenda">TOUS LES ÉVÉNEMENTS ↗</a></div>
-        <div className="event-feature-row">
-          <a className="event-main" href="/explorer" style={{backgroundImage:"linear-gradient(0deg,#080706 0%,transparent 100%),url("+events[0].image+")"}}><span className="event-kicker">À LA UNE · PARIS</span><h3>KOMPA<br/>NIGHT</h3><p>15 MARS · LE CABARET SAUVAGE</p><b>RÉSERVER / DÉCOUVRIR ↗</b></a>
-          <div className="event-list">{events.slice(1).map((e)=><a className="event-list-row" href="/explorer" key={e.name}><div className="event-date"><b>{e.date}</b><span>{e.month}</span></div><div><b>{e.name}</b><small>{e.place}</small><small>{e.time}</small></div><i>↗</i></a>)}<a className="event-map-link" href="/map"><span>VOIR CE QUI SE PASSE AUTOUR DE TOI</span><b>OUVRIR LA CARTE LIVE ↗</b></a></div>
+        <div className="new-section-head"><div><span>03 / LE CALENDRIER VYBZ</span><h2>LES PROCHAINES<br/><em>VIBRATIONS.</em></h2></div><a href="/map">EXPLORER LA CARTE ↗</a></div>
+        <div className="agenda-empty">
+          <div className="agenda-empty-orbit" aria-hidden="true"><i/><i/><b>V</b></div>
+          <div className="agenda-empty-copy"><span>AGENDA EN CONSTRUCTION</span><h3>LES RENDEZ-VOUS<br/>ARRIVENT ICI.</h3><p>Retrouve bientôt les soirées, concerts, DJ sets et événements des communautés VYBZ. Les événements affichés seront publiés par leurs organisateurs.</p><a href="/map">DÉCOUVRIR LES LIEUX ↗</a></div>
+          <div className="agenda-empty-index"><b>03</b><span>EVENTS / FRANCE</span><i>✳</i></div>
         </div>
       </section>
       <section className="new-artist-band">
         <div className="artist-band-image"/>
         <div><span>04 / VYBZ ORIGINALS · FOCUS ARTISTE</span><h2>LES VISAGES<br/>DE <em>LA SCÈNE.</em></h2><p>Découvre les artistes, DJs et collectifs qui façonnent le son d'aujourd'hui.</p><a href="/artistes">RENCONTRER LES ARTISTES ↗</a></div>
-        <a className="artist-band-card" href="/artistes"><span>ARTISTE À DÉCOUVRIR</span><b>SHENSEEA</b><small>DANCEHALL · JAMAÏQUE</small><i>↗</i></a>
+        <a className="artist-band-card" href="/artistes"><span>LE RÉPERTOIRE VYBZ</span><b>LES VOIX<br/>DE LA SCÈNE.</b><small>DJS · ARTISTES · COLLECTIFS</small><i>↗</i></a>
       </section>
       <MotionConcepts variant="feed"/>
       <footer className="new-footer"><a className="new-brand" href="/">VYBZ<span>STATION FRANCE</span></a><span>PARIS · FRANCE · DIASPORA</span><span>© 2026 VYBZ STATION FRANCE</span></footer>
