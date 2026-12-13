@@ -916,7 +916,7 @@ body{background:#050505}
 .community-tile:nth-child(4){grid-column:span 2;grid-row:span 2;min-height:520px}
 .community-tile>div{min-width:0;max-width:100%}
 .community-tile h3{overflow-wrap:anywhere;word-break:normal}
-.explore-title{container-type:inline-size;min-width:0;max-width:100%}
+.explore-title{container-type:inline-size;width:100%;min-width:0;max-width:100%}
 .explore-title h1{font-size:clamp(2.5rem,12cqi,9rem)!important;line-height:.9!important;letter-spacing:-.045em!important;white-space:nowrap!important;overflow-wrap:normal!important}
 .explore-title h1 em{display:inline!important}
 .social-hub-head{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(72px,clamp(72px,12vw,150px))!important;gap:clamp(12px,2.5vw,32px)!important;align-items:center!important;min-width:0;overflow:hidden}
