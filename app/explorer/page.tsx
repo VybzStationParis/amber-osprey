@@ -89,7 +89,7 @@ export default function Explorer() {
           </div>
           <div className="scene-grid explore-scene-grid-v2">
             {scenes.map((scene) => (
-              <a className="scene-card explore-scene-card-v2" href={scene.href} key={scene.name} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.04) 76%),url(${scene.image})`, ["--scene-accent" as string]: scene.tone }}>
+              <a className="scene-card explore-scene-card-v2" href={scene.href} key={scene.name} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.04) 76%),url(${scene.image})` }}>
                 <div className="explore-scene-top"><span>{scene.number} / CULTURE</span><i>↗</i></div>
                 <div><small>{scene.origin}</small><b>{scene.name}</b><p>{scene.description}</p></div>
               </a>
