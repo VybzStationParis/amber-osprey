@@ -1,69 +1,66 @@
-import Image from "next/image";
+import ScrollFilm from "./components/ScrollFilm";
+import MotionDesignStage from "./components/MotionDesignStage";
+import MotionConcepts from "./components/MotionConcepts";
+import VybzOrbitalScene from "./components/VybzOrbitalScene";
+import SpotlightCard from "./components/reactbits/SpotlightCard";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+const scenes = [
+  {name:"KOMPA",sub:"HAÏTI · DIASPORA",image:"https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=85",href:"/communautes/kompa"},
+  {name:"BOUYON",sub:"ANTILLES",image:"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=85",href:"/communautes/bouyon"},
+  {name:"DANCEHALL",sub:"JAMAÏQUE · GLOBAL",image:"https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=85",href:"/communautes/dancehall"},
+  {name:"ZOUK",sub:"CULTURE CRÉOLE",image:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85",href:"/communautes/zouk"},
+  {name:"AMAPIANO",sub:"AFRIQUE DU SUD",image:"https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85",href:"/communautes/amapiano"},
+  {name:"AFRO",sub:"AFRIQUE · DIASPORA",image:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85",href:"/communautes/afro"}
+];
+const events = [
+  {date:"15",month:"MAR",name:"KOMPA NIGHT",place:"Le Cabaret Sauvage · Paris",time:"23H — 05H",image:"https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85"},
+  {date:"22",month:"MAR",name:"DANCEHALL VOLUME",place:"La Bellevilloise · Paris",time:"22H — 04H",image:"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=85"},
+  {date:"29",month:"MAR",name:"AFRO VYBZ",place:"Dock B · Pantin",time:"21H — 03H",image:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85"}
+];
+export default function Home(){
+  return <main className="vybz-new">
+    <aside className="new-rail">
+      <a className="new-brand" href="/">VYBZ<span>STATION<br/>FRANCE</span><i/></a>
+      <nav aria-label="Navigation principale">
+        <a className="selected" href="/">01 <span>Accueil</span></a>
+        <a href="/explorer">02 <span>Explorer</span></a>
+        <a href="/map">03 <span>Carte LIVE</span></a>
+        <a href="/communautes">04 <span>Communautés</span></a>
+        <a href="/artistes">05 <span>Artistes</span></a>
+        <a href="/discussions">06 <span>Discussions</span></a>
+        <a href="/abonnes">07 <span>Abonnés</span></a>
+      </nav>
+      <div className="rail-social"><span>PARIS / FRANCE</span><span>LES CULTURES SE VIVENT ENSEMBLE.</span></div>
+      <a className="rail-profile" href="/profil"><b>L</b><span>DJ LACRYS<small>ESPACE PERSONNEL</small></span><i>↗</i></a>
+    </aside>
+    <div className="new-main">
+      <header className="new-top"><a href="/explorer">DÉCOUVRIR</a><span>UNE PLATEFORME · MILLE CULTURES</span><div><a href="/discussions">DISCUSSIONS</a><a href="/messages">MESSAGES</a><a href="/profil">LACRYS ◉</a></div></header>
+      <ScrollFilm/>
+      <MotionDesignStage/>
+      <section className="vybz-orbital-section"><div className="vybz-orbital-copy"><span>VYBZ / DIGITAL SCULPTURE 002</span><h2>THE SOUND<br/><em>TAKES SHAPE.</em></h2><p>Une identité vivante, entre énergie caribéenne, mouvement et culture digitale.</p></div><VybzOrbitalScene/><div className="vybz-orbital-caption">48°51 N · 02°21 E <i/> CULTURE IN MOTION</div></section>
+      <section className="manifesto">
+        <div className="manifesto-index">01 / NOTRE MOUVEMENT</div>
+        <div><p>VYBZ, C'EST PLUS QU'UN SON.</p><h2>UNE SCÈNE.<br/><em>UNE FAMILLE.</em><br/>UN MOUVEMENT.</h2></div>
+        <div className="manifesto-side"><p>Des soirées de Paris aux rythmes des Caraïbes. Des artistes émergents aux communautés qui font vivre la culture. Tout commence ici.</p><a href="/communautes">TROUVER TA COMMUNAUTÉ ↗</a></div>
+      </section>
+      <section className="new-scenes">
+        <div className="new-section-head"><div><span>02 / EXPLORE LES UNIVERS</span><h2>LES SCÈNES<br/><em>SONT À NOUS.</em></h2></div><a href="/communautes">TOUTES LES COMMUNAUTÉS ↗</a></div>
+        <div className="new-scene-grid">{scenes.map((s,i)=><SpotlightCard href={s.href} key={s.name} className="new-scene" style={{backgroundImage:"linear-gradient(0deg,#080706 0%,rgba(0,0,0,.05) 80%),url("+s.image+")"}}><small>0{i+1} / SCÈNE</small><b>{s.name}</b><span>{s.sub}</span><i>↗</i></SpotlightCard>)}</div>
+      </section>
+      <section className="new-events" id="agenda">
+        <div className="new-section-head"><div><span>03 / LE CALENDRIER VYBZ</span><h2>ON SE RETROUVE<br/><em>OÙ CE SOIR ?</em></h2></div><a href="/explorer#agenda">TOUS LES ÉVÉNEMENTS ↗</a></div>
+        <div className="event-feature-row">
+          <a className="event-main" href="/explorer" style={{backgroundImage:"linear-gradient(0deg,#080706 0%,transparent 100%),url("+events[0].image+")"}}><span className="event-kicker">À LA UNE · PARIS</span><h3>KOMPA<br/>NIGHT</h3><p>15 MARS · LE CABARET SAUVAGE</p><b>RÉSERVER / DÉCOUVRIR ↗</b></a>
+          <div className="event-list">{events.slice(1).map((e)=><a className="event-list-row" href="/explorer" key={e.name}><div className="event-date"><b>{e.date}</b><span>{e.month}</span></div><div><b>{e.name}</b><small>{e.place}</small><small>{e.time}</small></div><i>↗</i></a>)}<a className="event-map-link" href="/map"><span>VOIR CE QUI SE PASSE AUTOUR DE TOI</span><b>OUVRIR LA CARTE LIVE ↗</b></a></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+      <section className="new-artist-band">
+        <div className="artist-band-image"/>
+        <div><span>04 / VYBZ ORIGINALS · FOCUS ARTISTE</span><h2>LES VISAGES<br/>DE <em>LA SCÈNE.</em></h2><p>Découvre les artistes, DJs et collectifs qui façonnent le son d'aujourd'hui.</p><a href="/artistes">RENCONTRER LES ARTISTES ↗</a></div>
+        <a className="artist-band-card" href="/artistes"><span>ARTISTE À DÉCOUVRIR</span><b>SHENSEEA</b><small>DANCEHALL · JAMAÏQUE</small><i>↗</i></a>
+      </section>
+      <MotionConcepts variant="feed"/>
+      <footer className="new-footer"><a className="new-brand" href="/">VYBZ<span>STATION FRANCE</span></a><span>PARIS · FRANCE · DIASPORA</span><span>© 2026 VYBZ STATION FRANCE</span></footer>
     </div>
-  );
+  </main>
 }
